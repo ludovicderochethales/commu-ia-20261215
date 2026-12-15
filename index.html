@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeetupVote : vote pour les sujets des meetups</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="header-row">
+      <div>
+        <h1>MeetupVote</h1>
+        <p>Propose des sujets et vote pour ceux que tu veux voir au prochain meetup.</p>
+      </div>
+      <button id="toggle-proposal" type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="proposal-section">+ Proposer</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="status-message" class="status-message" role="status" aria-live="polite" tabindex="-1"></div>
+
+    <section id="proposal-section" class="card" aria-labelledby="proposal-title" hidden>
+      <h2 id="proposal-title">Proposer un sujet</h2>
+      <form id="proposal-form" class="proposal-form" novalidate>
+        <div class="field">
+          <label for="topic-title">Titre du sujet</label>
+          <input id="topic-title" name="title" type="text" aria-describedby="title-error" autocomplete="off">
+          <p id="title-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="topic-theme">Thème</label>
+          <select id="topic-theme" name="theme"></select>
+        </div>
+        <button type="submit" class="btn btn-primary">Proposer le sujet</button>
+      </form>
+    </section>
+
+    <div class="layout">
+      <section class="card topics-column" aria-labelledby="topics-title">
+        <h2 id="topics-title">Sujets en cours de vote</h2>
+        <div class="theme-filter" role="group" aria-labelledby="theme-filter-label">
+          <span id="theme-filter-label" class="theme-filter-label">Thèmes :</span>
+          <div id="theme-filter" class="theme-chips"></div>
+        </div>
+        <p class="hint">Triés par votes, du plus voté au moins voté. Un seul vote par sujet et par appareil.</p>
+        <ol id="topic-list" class="topic-list"></ol>
+      </section>
+
+      <aside class="side-column" aria-label="Sujets archivés et espace organisatrice">
+        <section id="archived-section" class="card" aria-labelledby="archived-title" hidden>
+          <h2 id="archived-title">Sujets archivés</h2>
+          <ul id="archived-list" class="archived-list"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="organizer-title">
+          <h2 id="organizer-title">Espace organisatrice</h2>
+          <form id="login-form" class="proposal-form" novalidate>
+            <div class="field">
+              <label for="organizer-code">Code organisatrice</label>
+              <input id="organizer-code" name="code" type="password" autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-primary">Se connecter</button>
+          </form>
+          <div id="organizer-active" class="organizer-active" hidden>
+            <p>Mode organisatrice actif : tu peux clôturer les votes et archiver les sujets.</p>
+            <button id="logout-button" type="button" class="btn btn-secondary">Quitter le mode organisatrice</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/topics.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
