@@ -21,6 +21,7 @@ function buildTopic(rawTitle, theme, rawAuthor) {
     title: title,
     author: author,
     theme: theme,
+    createdAt: new Date().toISOString(),
     votes: 0,
     status: "open",
     archived: false,

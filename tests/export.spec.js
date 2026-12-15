@@ -37,9 +37,9 @@ test.describe('Export CSV des sujets', () => {
     const { contenu } = await telechargerExport(page);
     const lignes = lignesCsv(contenu);
     expect(lignes).toHaveLength(9);
-    expect(lignes[0]).toBe('titre,auteur,thème,nombre de votes');
-    expect(lignes[1]).toBe('Agents IA : faire coder un assistant qui teste son propre travail,,IA,12');
-    expect(lignes[8]).toBe('Préparer ses données pour le machine learning sans se noyer,,data,3');
+    expect(lignes[0]).toBe('titre;auteur;thème;nombre de votes;date de proposition');
+    expect(lignes[1]).toBe('Agents IA : faire coder un assistant qui teste son propre travail;;IA;12;');
+    expect(lignes[8]).toBe('Préparer ses données pour le machine learning sans se noyer;;data;3;');
   });
 
   test('un sujet proposé avec un auteur est exporté avec son auteur', async ({ page }) => {
@@ -49,7 +49,10 @@ test.describe('Export CSV des sujets', () => {
     await page.selectOption('#topic-theme', 'UX');
     await page.click('#proposal-form button[type="submit"]');
     const { contenu } = await telechargerExport(page);
-    expect(lignesCsv(contenu)).toContain('Sujet test export,Léa,UX,0');
+    const aujourdhui = new Date();
+    const mois = String(aujourdhui.getMonth() + 1).padStart(2, '0');
+    const jour = String(aujourdhui.getDate()).padStart(2, '0');
+    expect(lignesCsv(contenu)).toContain(`Sujet test export;Léa;UX;0;${aujourdhui.getFullYear()}-${mois}-${jour}`);
   });
 
   test('virgules, guillemets et formules sont protégés dans le CSV', async ({ page }) => {
@@ -63,8 +66,17 @@ test.describe('Export CSV des sujets', () => {
     await page.click('#proposal-form button[type="submit"]');
     const { contenu } = await telechargerExport(page);
     const lignes = lignesCsv(contenu);
-    expect(lignes).toContain('"Sujet, ""piégé""",,IA,0');
-    expect(lignes).toContain("'=1+1,,IA,0");
+    expect(lignes.some((l) => l.startsWith('"Sujet, ""piégé""";;IA;0;'))).toBe(true);
+    expect(lignes.some((l) => l.startsWith("'=1+1;;IA;0;"))).toBe(true);
+  });
+
+  test('un point-virgule dans un titre entraîne les guillemets', async ({ page }) => {
+    await ouvrirFormulaire(page);
+    await page.fill('#topic-title', 'Partie A; partie B');
+    await page.selectOption('#topic-theme', 'dev');
+    await page.click('#proposal-form button[type="submit"]');
+    const { contenu } = await telechargerExport(page);
+    expect(lignesCsv(contenu).some((l) => l.startsWith('"Partie A; partie B";;dev;0;'))).toBe(true);
   });
 
   test('un nom d\'auteur de plus de 60 caractères est refusé', async ({ page }) => {
