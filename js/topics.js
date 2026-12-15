@@ -1,13 +1,17 @@
 // Règles métier de MeetupVote, sans accès au DOM
 
 // Crée un sujet à partir de la saisie. Renvoie { topic } ou { error }.
-function buildTopic(rawTitle, theme) {
+function buildTopic(rawTitle, theme, rawAuthor) {
   const title = rawTitle.trim();
+  const author = (rawAuthor || "").trim();
   if (title === "") {
     return { error: "Le titre est obligatoire." };
   }
   if (title.length > TITLE_MAX_LENGTH) {
     return { error: `Le titre ne doit pas dépasser ${TITLE_MAX_LENGTH} caractères.` };
+  }
+  if (author.length > AUTHOR_MAX_LENGTH) {
+    return { error: `Le nom d'auteur ne doit pas dépasser ${AUTHOR_MAX_LENGTH} caractères.`, field: "author" };
   }
   if (!THEMES.includes(theme)) {
     return { error: "Choisis un thème dans la liste." };
@@ -15,7 +19,9 @@ function buildTopic(rawTitle, theme) {
   const topic = {
     id: "topic-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7),
     title: title,
+    author: author,
     theme: theme,
+    createdAt: new Date().toISOString(),
     votes: 0,
     status: "open",
     archived: false,
