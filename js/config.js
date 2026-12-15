@@ -12,3 +12,6 @@ const ORGANIZER_CODE = "meetup2026";
 
 // Longueur maximale du titre d'un sujet
 const TITLE_MAX_LENGTH = 120;
+
+// Longueur maximale du nom d'auteur facultatif
+const AUTHOR_MAX_LENGTH = 60;

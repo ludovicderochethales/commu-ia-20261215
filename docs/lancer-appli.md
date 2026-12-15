@@ -16,10 +16,11 @@ Tu peux aussi utiliser la commande prévue par le projet, `npm start` (même por
 
 ## Utiliser l'appli
 
-- **Proposer un sujet** : saisis un titre, choisis un thème, puis valide.
+- **Proposer un sujet** : saisis un titre, choisis un thème, puis valide. Le champ « Auteur » est facultatif : tu peux y mettre ton prénom, il n'est pas obligatoire.
 - **Voter** : un seul vote par sujet et par appareil. Les votes sont anonymes : aucun nom n'est affiché.
 - **Tri** : les sujets sont classés du plus voté au moins voté.
 - **Filtre par thème** : les boutons « Tous », « IA », « dev », « test », « UX », « data » n'affichent que les sujets du thème choisi.
+- **Exporter** : le bouton « Exporter » de l'en-tête télécharge un fichier `meetupvote-AAAA-MM-JJ.csv` avec les colonnes titre, auteur, thème et nombre de votes, du plus voté au moins voté. Il contient tous les sujets, y compris les archivés.
 - **Espace organisatrice** : entre le code organisatrice pour clôturer un vote (plus de vote possible, le sujet reste visible) ou archiver un sujet (il sort de la liste et apparaît dans « Sujets archivés », où il peut être restauré).
 
 Le code organisatrice est défini dans `js/config.js`. Il est visible dans le code : c'est acceptable pour une démo, pas pour une vraie appli.

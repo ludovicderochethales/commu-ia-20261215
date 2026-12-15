@@ -16,7 +16,10 @@
         <h1>MeetupVote</h1>
         <p>Propose des sujets et vote pour ceux que tu veux voir au prochain meetup.</p>
       </div>
-      <button id="toggle-proposal" type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="proposal-section">+ Proposer</button>
+      <div class="header-actions">
+        <button id="export-button" type="button" class="btn btn-secondary">Exporter</button>
+        <button id="toggle-proposal" type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="proposal-section">+ Proposer</button>
+      </div>
     </div>
   </header>
 
@@ -30,6 +33,11 @@
           <label for="topic-title">Titre du sujet</label>
           <input id="topic-title" name="title" type="text" aria-describedby="title-error" autocomplete="off">
           <p id="title-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="topic-author">Auteur (facultatif)</label>
+          <input id="topic-author" name="author" type="text" autocomplete="off" aria-describedby="author-error">
+          <p id="author-error" class="field-error" hidden></p>
         </div>
         <div class="field">
           <label for="topic-theme">Thème</label>
@@ -79,6 +87,7 @@
   <script src="js/storage.js"></script>
   <script src="js/topics.js"></script>
   <script src="js/render.js"></script>
+  <script src="js/export.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

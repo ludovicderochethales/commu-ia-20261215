@@ -20,26 +20,47 @@ function saveAndRender(focusTopicId) {
 function handleProposal(event) {
   event.preventDefault();
   const titleInput = document.getElementById("topic-title");
+  const authorInput = document.getElementById("topic-author");
   const themeSelect = document.getElementById("topic-theme");
   const errorEl = document.getElementById("title-error");
+  const authorErrorEl = document.getElementById("author-error");
 
-  const result = buildTopic(titleInput.value, themeSelect.value);
+  const result = buildTopic(titleInput.value, themeSelect.value, authorInput.value);
   if (result.error) {
+    showMessage(result.error, "error");
+    if (result.field === "author") {
+      authorErrorEl.textContent = result.error;
+      authorErrorEl.hidden = false;
+      authorInput.setAttribute("aria-invalid", "true");
+      authorInput.focus();
+      return;
+    }
     errorEl.textContent = result.error;
     errorEl.hidden = false;
+    authorErrorEl.hidden = true;
+    authorInput.removeAttribute("aria-invalid");
     titleInput.setAttribute("aria-invalid", "true");
-    showMessage(result.error, "error");
     titleInput.focus();
     return;
   }
 
   topics = [result.topic, ...topics];
   titleInput.value = "";
+  authorInput.value = "";
   titleInput.removeAttribute("aria-invalid");
+  authorInput.removeAttribute("aria-invalid");
   errorEl.hidden = true;
+  authorErrorEl.hidden = true;
   saveAndRender();
   showMessage(`Sujet « ${result.topic.title} » ajouté.`, "success");
   titleInput.focus();
+}
+
+// Télécharge tous les sujets (y compris archivés et clôturés) au format CSV
+function handleExport() {
+  const nomFichier = nomFichierExport(new Date());
+  telechargerCsv(construireCsv(topics), nomFichier);
+  showMessage(`Export téléchargé : ${nomFichier}.`, "success");
 }
 
 // Gère les clics sur les boutons de la liste (délégation d'événement)
@@ -147,6 +168,7 @@ function init() {
   fillThemeSelect();
   document.getElementById("proposal-form").addEventListener("submit", handleProposal);
   document.getElementById("toggle-proposal").addEventListener("click", handleProposalToggle);
+  document.getElementById("export-button").addEventListener("click", handleExport);
   themeFilterEl.addEventListener("click", handleThemeFilter);
   topicListEl.addEventListener("click", handleTopicAction);
   archivedListEl.addEventListener("click", handleTopicAction);
